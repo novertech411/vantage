@@ -19,10 +19,10 @@ export function Vision() {
       <div className="shell vision-grid">
         <div className="vision-copy">
           <div className="eyebrow">Our vision</div>
-          <h2>
-            Advanced eye care within
+          <h2 className="text-xl">
+            Advanced eye care
             <br />
-            <span className="accent-light">reach, worldwide.</span>
+            <span className="accent-light"> within reach, worldwide.</span>
           </h2>
           <p className="lead">
             We envision a future where people everywhere can access early eye

@@ -16,11 +16,11 @@ export function Hero() {
 
       <div className="shell hero-inner">
         <div className="hero-content">
-          <h2 id="hero-title" className="">
+          <h1 id="hero-title">
             Advanced eye
             <br />
             <span className="accent-light"> Screening technology</span>
-          </h2>
+          </h1>
           <p className="lead">
             We&apos;re making early eye screening more accessible through
             portable imaging, intelligent analysis, and connected care.
