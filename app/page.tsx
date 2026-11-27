@@ -10,6 +10,7 @@ import { Contact } from '@/components/site/contact'
 export default function Page() {
   return (
     <>
+      <span id="top" />
       <Hero />
       <TrustStrip />
       <Challenge />

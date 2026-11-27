@@ -7,19 +7,16 @@ export function Challenge() {
         <div>
           <div className="eyebrow">The challenge</div>
           <h2>
-            Limited access.
+            Too many people miss out
             <br />
-            <span className="accent">
-              {" "}
-              to eye screening delays detection and care.
-            </span>
+            <span className="accent">on timely eye care</span>
           </h2>
           <p className="lead">
-            Some eye conditions progress before people notice changes in their
-            vision. Where screening is unavailable or unaffordable, patients can
-            miss the opportunity for early assessment and specialist referral.
-            Delayed care can allow vision loss to progress and affect daily
-            activities.
+            At least 2.2 billion people worldwide have impaired near or distance
+            vision. For at least 1 billion of them, the impairment was
+            preventable or has yet to be addressed. Greater access to an eye
+            examination matters both to someone seeking help today and to
+            someone whose sight is changing gradually.
           </p>
           <p className="challenge-note">
             We believe where someone lives should not determine their

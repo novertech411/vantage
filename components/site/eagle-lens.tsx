@@ -7,19 +7,16 @@ export function EagleLens() {
         <div>
           <div className="eyebrow">Introducing Eagle Lens</div>
           <h2 className=" text-l">
-            An integrated platform for eye imaging,
+            From the cornea
             <br />
-            <span className="accent-light">
-              screening, and clinical assessment.
-            </span>
+            <span className="accent-light">to the retina</span>
           </h2>
           <p className="lead">
-            Eagle Lens brings together affordable optical hardware, AI-assisted
-            image analysis, and connected clinical software to support
-            assessment across the eye, from the cornea to the retina. We’re
-            building a single workflow for frontline teams and specialists to
-            capture and review images, assess potential signs of eye disease,
-            and coordinate follow-up care.
+            A painful corneal infection can put sight at risk quickly. Glaucoma
+            and diabetic retinopathy can progress before someone notices a
+            change. These different timelines shape our technology. We want
+            clinicians to have better information when they first see a patient
+            and a useful baseline when that patient returns.
           </p>
           <ul className="feature-lines">
             {lensFeatures.map(({ icon: Icon, label }) => (

@@ -20,16 +20,14 @@ export function Vision() {
         <div className="vision-copy">
           <div className="eyebrow">Our vision</div>
           <h2 className="text-xl">
-            Advanced eye care
+            Built around patients
             <br />
-            <span className="accent-light"> within reach, worldwide.</span>
+            <span className="accent-light">and their care teams</span>
           </h2>
           <p className="lead">
-            We envision a future where people everywhere can access early eye
-            screening and get the specialist care they need. At Eagle Eye, we’re
-            building affordable imaging devices, intelligent analysis, and
-            connected clinical tools that help care teams assess eye health
-            earlier and coordinate follow-up across care settings.
+            Our team has screened more than 1,000 people and works with three
+            hospitals. That experience guides what we build for community
+            clinics, eye hospitals, and specialist practices.
           </p>
           <Link href="/partner" className="btn light">
             Work with us <ArrowUpRight size={16} />
