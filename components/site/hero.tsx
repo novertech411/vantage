@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export function Hero() {
   return (
@@ -23,9 +23,7 @@ export function Hero() {
           </h1>
           <p className="lead">
             At Eagle Eye, we’re inventing technology for earlier eye screening
-            and diagnosis. Eagle Lens brings advanced optics and non-invasive
-            tissue assessment together in one portable platform, from a first
-            visit to specialist follow-up.
+            and diagnosis.
           </p>
           <div className="hero-actions">
             <a className="btn" href="#eagle-lens">
@@ -38,5 +36,5 @@ export function Hero() {
         </div>
       </div>
     </section>
-  )
+  );
 }
