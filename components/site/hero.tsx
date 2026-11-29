@@ -2,8 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { getRegionMedia, type Region } from "@/lib/region-media";
 
-export function Hero() {
+export function Hero({ region = "af" }: { region?: Region }) {
+  const media = getRegionMedia(region);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -21,10 +23,10 @@ export function Hero() {
         loop
         muted
         playsInline
-        poster="/img/hero-outreach-1920.webp"
+        poster={media.heroPoster}
         aria-hidden="true"
       >
-        <source src="/video/hero-outreach.mp4" type="video/mp4" />
+        <source src={media.heroVideo} type="video/mp4" />
       </video>
       <div className="hero-scrim" aria-hidden="true" />
 

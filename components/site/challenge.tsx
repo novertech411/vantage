@@ -1,6 +1,8 @@
 import { stats, statsSource } from "@/lib/site-data";
+import { getRegionMedia, type Region } from "@/lib/region-media";
 
-export function Challenge() {
+export function Challenge({ region = "af" }: { region?: Region }) {
+  const media = getRegionMedia(region);
   return (
     <section className="section challenge" id="impact">
       <div className="shell challenge-grid">
@@ -39,8 +41,8 @@ export function Challenge() {
         </div>
         <figure className="challenge-photo">
           <img
-            src="/img/community-women-1400.webp"
-            srcSet="/img/community-women-720.webp 720w, /img/community-women-1400.webp 1400w"
+            src={media.communityWomen.src}
+            srcSet={media.communityWomen.srcSet}
             sizes="(max-width: 1200px) 100vw, 1132px"
             alt="Older women from a rural community, one wearing glasses"
             loading="lazy"

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { pageMetadata } from '@/lib/seo'
 import { Contact } from '@/components/site/contact'
+import { getServerRegion } from '@/lib/get-server-region'
+import { getRegionMedia } from '@/lib/region-media'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Our Impact — Eye Care Access and Clinical Applications',
@@ -14,7 +16,10 @@ const whoFactSheetUrl =
   'https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment'
 const muchaUrl = 'https://pubmed.ncbi.nlm.nih.gov/25106780/'
 
-export default function ImpactPage() {
+export default async function ImpactPage() {
+  const region = await getServerRegion()
+  const media = getRegionMedia(region)
+
   return (
     <>
       <section className="imp-hero">
@@ -37,8 +42,8 @@ export default function ImpactPage() {
 
           <figure className="imp-hero-media">
             <img
-              src="/img/community-women-1400.webp"
-              srcSet="/img/community-women-720.webp 720w, /img/community-women-1400.webp 1400w"
+              src={media.communityWomen.src}
+              srcSet={media.communityWomen.srcSet}
               sizes="(max-width: 800px) 100vw, 50vw"
               alt="Older women from a rural community, one wearing glasses."
               width={1400}
@@ -105,8 +110,8 @@ export default function ImpactPage() {
               </div>
               <figure className="imp-block-media">
                 <img
-                  src="/img/clinic-exam-1200.webp"
-                  srcSet="/img/clinic-exam-640.webp 640w, /img/clinic-exam-1200.webp 1200w"
+                  src={media.clinicExam.src}
+                  srcSet={media.clinicExam.srcSet}
                   sizes="(max-width: 800px) 100vw, 50vw"
                   alt="A clinician examines a patient’s eye with a handheld light."
                   width={1200}

@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { pageMetadata } from '@/lib/seo'
 import { Contact } from '@/components/site/contact'
+import { getServerRegion } from '@/lib/get-server-region'
+import { getRegionMedia } from '@/lib/region-media'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Eagle Lens — Portable Eye Assessment',
@@ -11,7 +13,10 @@ export const metadata: Metadata = pageMetadata({
   path: '/eagle-lens',
 })
 
-export default function EagleLensPage() {
+export default async function EagleLensPage() {
+  const region = await getServerRegion()
+  const media = getRegionMedia(region)
+
   return (
     <>
       <section className="el-hero">
@@ -33,8 +38,8 @@ export default function EagleLensPage() {
 
           <figure className="el-hero-media">
             <img
-              src="/img/eagle-lens-1600.webp"
-              srcSet="/img/eagle-lens-960.webp 960w, /img/eagle-lens-1600.webp 1600w"
+              src={media.eagleLens.src}
+              srcSet={media.eagleLens.srcSet}
               sizes="(max-width: 800px) 100vw, 50vw"
               alt="A screener holds a smartphone with the orange Eagle Lens attachment up to a patient’s eye."
               width={1600}
@@ -138,8 +143,8 @@ export default function EagleLensPage() {
         <div className="shell el-portability-grid">
           <figure className="el-portability-media">
             <img
-              src="/img/community-gathering-1920.webp"
-              srcSet="/img/community-gathering-960.webp 960w, /img/community-gathering-1920.webp 1920w"
+              src={media.communityGathering.src}
+              srcSet={media.communityGathering.srcSet}
               sizes="(max-width: 800px) 100vw, 50vw"
               alt="People gathered outdoors at a community event."
               width={1920}

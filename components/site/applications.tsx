@@ -1,6 +1,8 @@
 import { applications } from '@/lib/site-data'
+import { getRegionMedia, type Region } from '@/lib/region-media'
 
-export function Applications() {
+export function Applications({ region = 'af' }: { region?: Region }) {
+  const media = getRegionMedia(region)
   return (
     <section className="section" id="applications">
       <div className="shell">
@@ -14,8 +16,16 @@ export function Applications() {
             <article className="care-card" key={title}>
               <div className="care-art">
                 <img
-                  src={`/img/${image}-1200.webp`}
-                  srcSet={`/img/${image}-640.webp 640w, /img/${image}-1200.webp 1200w`}
+                  src={
+                    image === 'community-glasses'
+                      ? media.communityGlasses.src
+                      : media.clinicExam.src
+                  }
+                  srcSet={
+                    image === 'community-glasses'
+                      ? media.communityGlasses.srcSet
+                      : media.clinicExam.srcSet
+                  }
                   sizes="(max-width: 560px) 100vw, 50vw"
                   alt={alt}
                   loading="lazy"

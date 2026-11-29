@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { pageMetadata } from '@/lib/seo'
 import { Contact } from '@/components/site/contact'
+import { getServerRegion } from '@/lib/get-server-region'
+import { getRegionMedia } from '@/lib/region-media'
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Us',
@@ -31,7 +33,10 @@ const exploreLinks = [
   },
 ]
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const region = await getServerRegion()
+  const media = getRegionMedia(region)
+
   return (
     <>
       <section className="abt-hero">
@@ -47,8 +52,8 @@ export default function AboutPage() {
 
           <figure className="abt-hero-media">
             <img
-              src="/img/our-vision-1400.webp"
-              srcSet="/img/our-vision-720.webp 720w, /img/our-vision-1400.webp 1400w"
+              src={media.ourVision.src}
+              srcSet={media.ourVision.srcSet}
               sizes="(max-width: 800px) 100vw, 40vw"
               alt="An Eagle Eye team member holds up a smartphone beside an Eagle Eye banner."
               width={1400}

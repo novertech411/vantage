@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { getRegionMedia, type Region } from "@/lib/region-media";
 
-export function Vision() {
+export function Vision({ region = "af" }: { region?: Region }) {
+  const media = getRegionMedia(region);
   return (
     <section className="section vision" id="about">
       <div className="vision-photo">
         <img
-          src="/img/our-vision-1400.webp"
-          srcSet="/img/our-vision-720.webp 720w, /img/our-vision-1400.webp 1400w"
+          src={media.ourVision.src}
+          srcSet={media.ourVision.srcSet}
           sizes="(max-width: 800px) 100vw, 50vw"
           alt="An Eagle Eye team member holding up the Eagle Lens app beside an Eagle Eye banner"
           width={1400}

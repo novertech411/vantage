@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { pageMetadata } from '@/lib/seo'
 import { Contact } from '@/components/site/contact'
+import { getServerRegion } from '@/lib/get-server-region'
+import { getRegionMedia } from '@/lib/region-media'
 
 export const metadata: Metadata = pageMetadata({
   title: 'How It Works',
@@ -11,7 +13,10 @@ export const metadata: Metadata = pageMetadata({
   path: '/how-it-works',
 })
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const region = await getServerRegion()
+  const media = getRegionMedia(region)
+
   return (
     <>
       <section className="hiw-hero">
@@ -33,8 +38,8 @@ export default function HowItWorksPage() {
 
           <figure className="hiw-hero-media">
             <img
-              src="/img/clinic-exam-1200.webp"
-              srcSet="/img/clinic-exam-640.webp 640w, /img/clinic-exam-1200.webp 1200w"
+              src={media.clinicExam.src}
+              srcSet={media.clinicExam.srcSet}
               sizes="(max-width: 800px) 100vw, 50vw"
               alt="A clinician examines a patient’s eye with a handheld light."
               width={1200}
@@ -89,8 +94,8 @@ export default function HowItWorksPage() {
                 </div>
                 <figure className="hiw-step-media">
                   <img
-                    src="/img/clinic-workflow-1200.webp"
-                    srcSet="/img/clinic-workflow-640.webp 640w, /img/clinic-workflow-1200.webp 1200w"
+                    src={media.clinicWorkflow.src}
+                    srcSet={media.clinicWorkflow.srcSet}
                     sizes="(max-width: 800px) 100vw, 45vw"
                     alt="A gloved clinician works at a laptop beside an Eagle Eye banner."
                     width={1200}
@@ -141,8 +146,8 @@ export default function HowItWorksPage() {
 
           <figure className="hiw-practice-media">
             <img
-              src="/img/community-glasses-1200.webp"
-              srcSet="/img/community-glasses-640.webp 640w, /img/community-glasses-1200.webp 1200w"
+              src={media.communityGlasses.src}
+              srcSet={media.communityGlasses.srcSet}
               sizes="(max-width: 800px) 100vw, 50vw"
               alt="A man is fitted with glasses at a community eye outreach event."
               width={1200}

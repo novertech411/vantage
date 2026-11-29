@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { pageMetadata } from '@/lib/seo'
 import { partnerMailto } from '@/lib/site-data'
+import { getServerRegion } from '@/lib/get-server-region'
+import { getRegionMedia } from '@/lib/region-media'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Partner With Us',
@@ -10,7 +12,10 @@ export const metadata: Metadata = pageMetadata({
   path: '/partner',
 })
 
-export default function PartnerPage() {
+export default async function PartnerPage() {
+  const region = await getServerRegion()
+  const media = getRegionMedia(region)
+
   return (
     <>
       <section className="ptn-hero">
@@ -35,8 +40,8 @@ export default function PartnerPage() {
 
           <figure className="ptn-hero-media">
             <img
-              src="/img/clinic-workflow-1200.webp"
-              srcSet="/img/clinic-workflow-640.webp 640w, /img/clinic-workflow-1200.webp 1200w"
+              src={media.clinicWorkflow.src}
+              srcSet={media.clinicWorkflow.srcSet}
               sizes="(max-width: 800px) 100vw, 50vw"
               alt="A gloved clinician works at a laptop beside an Eagle Eye banner."
               width={1200}
@@ -125,8 +130,8 @@ export default function PartnerPage() {
                 </p>
                 <figure className="ptn-row-media">
                   <img
-                    src="/img/community-glasses-1200.webp"
-                    srcSet="/img/community-glasses-640.webp 640w, /img/community-glasses-1200.webp 1200w"
+                    src={media.communityGlasses.src}
+                    srcSet={media.communityGlasses.srcSet}
                     sizes="(max-width: 800px) 100vw, 50vw"
                     alt="A man is fitted with glasses at a community eye outreach event."
                     width={1200}
