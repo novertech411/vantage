@@ -1,17 +1,31 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.5;
+    }
+  }, []);
+
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <img
+      <video
+        ref={videoRef}
         className="hero-bg"
-        src="/img/hero-outreach-1920.webp"
-        srcSet="/img/hero-outreach-960.webp 960w, /img/hero-outreach-1920.webp 1920w"
-        sizes="100vw"
-        alt="A health worker examining a woman's eyes with a penlight during a community outreach"
-        fetchPriority="high"
-        decoding="async"
-      />
+        autoPlay
+        loop
+        muted
+        playsInline
+        poster="/img/hero-outreach-1920.webp"
+        aria-hidden="true"
+      >
+        <source src="/video/hero-outreach.mp4" type="video/mp4" />
+      </video>
       <div className="hero-scrim" aria-hidden="true" />
 
       <div className="shell hero-inner">

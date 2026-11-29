@@ -15,7 +15,7 @@ export function Workflow() {
           {steps.map(({ title, text, icon: Icon }, i) => (
             <li className="step" key={title}>
               <div className="step-index">STEP {String(i + 1).padStart(2, '0')}</div>
-              <div className="step-icon"><Icon size={26} strokeWidth={1.8} /></div>
+              <div className="step-icon"><Icon size={40} strokeWidth={2.5} /></div>
               <h3>{title}</h3>
               <p>{text}</p>
             </li>
